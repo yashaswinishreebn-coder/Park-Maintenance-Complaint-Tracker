@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | Park Complaint Tracker</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header><h1>🌳 Public Park Complaint Tracker</h1><nav>
+<a href="index.html" class="">Home</a><a href="submit.html" class="">Submit Complaint</a><a href="track.html" class="">Track Status</a><a href="admin.html" class="on">Admin</a></nav></header><main>
+<section class="card" id="login" style="max-width:380px;margin:30px auto"><h2>Admin Login</h2>
+<label>Username</label><input id="u"><label>Password</label><input id="p" type="password"><p><button class="btn" id="lb">Login</button></p><div id="le"></div>
+<small>Demo credentials: <b>admin / admin123</b></small></section>
+<div id="dash" hidden>
+<div class="grid" id="stats"></div>
+<section class="card"><div class="toolbar"><input id="q" placeholder="Search ID, name, description…"><select id="fs"></select><select id="fp"></select><button class="btn red" id="lo">Logout</button></div>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Details</th><th>Park</th><th>Status</th><th>Note</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
+</main><footer>© 2026 Public Park Complaint Tracker – Municipal Parks Department</footer><script src="js/app.js"></script>
+<script>
+// DEMO ONLY: front-end login is not secure. Use a real backend for production.
+const USER='admin',PASS='admin123';
+function gate(){const ok=sessionStorage.getItem('adm')==='1';login.hidden=ok;dash.hidden=!ok;if(ok)render()}
+lb.onclick=()=>{if(u.value===USER&&p.value===PASS){sessionStorage.setItem('adm','1');gate()}else le.innerHTML='<div class="msg err">Invalid credentials</div>'};
+lo.onclick=()=>{sessionStorage.removeItem('adm');gate()};
+fillSelect(fs,STATUS,'All statuses');fillSelect(fp,PARKS,'All parks');
+[q,fs,fp].forEach(x=>x.oninput=render);
+function render(){const all=DB.all(),c=s=>all.filter(x=>x.status===s).length;
+ stats.innerHTML=[['Total',all.length],...STATUS.map(s=>[s,c(s)])].map(a=>`<div class="card stat"><b>${a[1]}</b>${a[0]}</div>`).join('');
+ const t=q.value.toLowerCase();
+ const rows=all.filter(x=>(!fs.value||x.status===fs.value)&&(!fp.value||x.park===fp.value)&&(!t||(x.id+x.name+x.description+x.location).toLowerCase().includes(t)));
+ tb.innerHTML=rows.map(x=>`<tr><td>${esc(x.id)}<br><small>${fmt(x.created)}</small></td>
+ <td><b>${esc(x.category)}</b><br>${esc(x.description)}<br><small>${esc(x.name)} · ${esc(x.phone)}<br>📍 ${esc(x.location)}</small>${x.photo?`<br><img class="ph" src="${x.photo}">`:''}</td>
+ <td>${esc(x.park)}</td>
+ <td><select data-s="${x.id}">${STATUS.map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></td>
+ <td><input data-n="${x.id}" value="${esc(x.note)}" placeholder="Note"></td>
+ <td><button class="btn sm" data-save="${x.id}">Save</button> <button class="btn sm red" data-del="${x.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No complaints found.</td></tr>'}
+tb.onclick=e=>{const s=e.target.dataset.save,d=e.target.dataset.del;
+ if(s){DB.update(s,{status:tb.querySelector(`[data-s="${s}"]`).value,note:tb.querySelector(`[data-n="${s}"]`).value});render()}
+ if(d&&confirm('Delete complaint '+d+'?')){DB.remove(d);render()}};
+gate();
+</script></body></html>
