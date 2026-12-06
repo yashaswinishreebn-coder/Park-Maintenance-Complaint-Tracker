@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Park Complaint Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Public Park & Garden Care</h1>
+  <p>Maintenance Complaint Tracker</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#complaint">Submit Complaint</a>
+  <a href="#about">About Us</a>
+</nav>
+
+<main id="home">
+  <section class="card" id="complaint">
+    <h2>Report a Park Problem</h2>
+    <p>Help us maintain clean and safe public parks.</p>
+
+    <form id="complaintForm">
+
+      <label>Your Name</label>
+      <input id="name" type="text" required>
+
+      <label>Problem Type</label>
+      <select id="type" required>
+        <option value="">Select problem</option>
+        <option>Garbage Disposal</option>
+        <option>Damaged Bench</option>
+        <option>Broken Streetlight</option>
+        <option>Water Leakage</option>
+        <option>Plant Maintenance</option>
+        <option>Other</option>
+      </select>
+
+      <label>Description</label>
+      <textarea id="description" required></textarea>
+
+      <label>Upload Photo Proof</label>
+      <input id="photo" type="file"
+        accept="image/*" required>
+      <img id="preview" hidden alt="Photo preview">
+
+      <label>Current Location</label>
+      <button type="button" id="locationBtn">
+        Get Current Location
+      </button>
+      <p id="locationText">Location not selected.</p>
+
+      <button type="submit">Submit Complaint</button>
+    </form>
+
+    <div id="result"></div>
+  </section>
+
+  <section class="card" id="about">
+    <h2>About Our Project</h2>
+    <p>
+      This website helps citizens report park maintenance
+      problems using photographs and location details.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Public Park/Garden Maintenance Complaint Tracker</p>
+</footer>
+
+<script type="module" src="script.js"></script> type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyBTqnP_KgFqzVh4qwwqVwf8NEAAh0Bb_Uk",
+    authDomain: "parkcomplainttracker.firebaseapp.com",
+    projectId: "parkcomplainttracker",
+    storageBucket: "parkcomplainttracker.firebasestorage.app",
+    messagingSenderId: "682270129423",
+    appId: "1:682270129423:web:3bc374ef87b49b71c3d27a"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+</script>
+</body>
+</html>
